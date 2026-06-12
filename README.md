@@ -1,42 +1,38 @@
-# sv
+# umkm-web-service
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+Layanan pembuatan website untuk UMKM Indonesia.
 
-## Creating a project
+**Business name:** DigitalkanUsahamu
 
-If you're seeing this, you've probably already done this step. Congrats!
+## Tech Stack
 
-```sh
-# create a new project
-npx sv create my-app
-```
+- SvelteKit + TypeScript
+- Tailwind CSS 4
+- Vercel (hosting)
+- Turso/libSQL (database)
+- Drizzle ORM
+- Xendit QRIS (payments)
 
-To recreate this project with the same configuration:
+## Getting Started
 
-```sh
-# recreate this project
-npx sv@0.16.1 create --template minimal --types ts --add tailwindcss="plugins:none" sveltekit-adapter="adapter:vercel" vitest="usages:unit" drizzle="database:sqlite+sqlite:libsql" --install npm umkm-web-service
-```
-
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
-
-```sh
+\`\`\`bash
+npm install
 npm run dev
+\`\`\`
 
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
-```
+## Environment Variables
 
-## Building
+Copy `.env.example` to `.env` and fill in:
 
-To create a production version of your app:
+- \`DATABASE_URL\` — Turso database URL
+- \`DATABASE_AUTH_TOKEN\` — Turso auth token
+- \`XENDIT_API_KEY\` — Xendit API key
+- \`ADMIN_PASSWORD\` — Admin dashboard password
+- \`VITE_WA_NUMBER\` — WhatsApp number (with country code, no +)
 
-```sh
-npm run build
-```
+## Scripts
 
-You can preview the production build with `npm run preview`.
-
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+- \`npm run dev\` — Start dev server
+- \`npm run build\` — Build for production
+- \`npm run test\` — Run unit tests
+- \`npm run db:push\` — Push schema to database
