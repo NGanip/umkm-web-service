@@ -1,0 +1,15 @@
+# Branching strategy
+# main: production (auto-deploy to Vercel production)
+# preview: staging (auto-deploy to Vercel preview)
+# feature/*, fix/*, chore/*: working branches
+
+branches:
+  production: main
+  staging: preview
+
+rules:
+  - never commit directly to main or preview
+  - always branch from main for new work
+  - always run `npm run build` and `npx vitest run` before pushing
+  - publish working branch before merging to preview
+  - create PR from preview to main after staging review
